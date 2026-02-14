@@ -1,0 +1,2186 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulado PF CEBRASPE - 300 Questões</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a2849 100%);
+            color: #e0e7ff;
+            overflow: hidden;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #0d1b2a;
+        }
+
+        /* ============ HEADER ============ */
+        .header {
+            background: linear-gradient(90deg, #1a3a52 0%, #2d5a7b 100%);
+            padding: 1.5rem 2rem;
+            border-bottom: 3px solid #00d4ff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            color: #00d4ff;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .header-info {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .info-badge {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border-left: 3px solid #00d4ff;
+        }
+
+        /* ============ MAIN CONTENT ============ */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ============ MENU INICIAL ============ */
+        .menu-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .menu-card {
+            background: linear-gradient(135deg, #1a2f47 0%, #0f1e2e 100%);
+            border: 2px solid #00d4ff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.1);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+            background: linear-gradient(135deg, #2d4a6b 0%, #1a2f47 100%);
+        }
+
+        .menu-card h3 {
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .menu-card p {
+            color: #b0bac9;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-card .question-count {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* ============ DISCIPLINAS GRID ============ */
+        .disciplines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .discipline-btn {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f1e2e 100%);
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .discipline-btn:hover {
+            background: linear-gradient(135deg, #2d5a7b 0%, #1a3a52 100%);
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        /* ============ QUIZ INTERFACE ============ */
+        .quiz-container {
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        .quiz-header {
+            background: linear-gradient(90deg, #1a3a52 0%, #2d5a7b 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #00d4ff;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: rgba(0, 212, 255, 0.2);
+            border-radius: 4px;
+            margin: 0 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #00ffff);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .question-number {
+            font-weight: 700;
+            color: #00d4ff;
+            font-size: 1.1rem;
+        }
+
+        /* ============ QUESTÃO ============ */
+        .question-box {
+            background: linear-gradient(135deg, #1a2f47 0%, #0f1e2e 100%);
+            border: 2px solid #00d4ff;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .question-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-easy {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            border: 1px solid #22c55e;
+        }
+
+        .badge-medium {
+            background: rgba(251, 146, 60, 0.2);
+            color: #fb923c;
+            border: 1px solid #fb923c;
+        }
+
+        .badge-hard {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        .badge-cebraspe {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            border: 1px solid #00d4ff;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            color: #e0e7ff;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* ============ ALTERNATIVAS ============ */
+        .alternatives {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alternative {
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.05) 0%, rgba(0, 212, 255, 0.02) 100%);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #b0bac9;
+        }
+
+        .alternative:hover {
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border-color: #00d4ff;
+            color: #e0e7ff;
+        }
+
+        .alternative input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #00d4ff;
+        }
+
+        .alternative.selected {
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.2) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border-color: #00d4ff;
+            color: #e0e7ff;
+        }
+
+        .alternative.correct {
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.1) 100%);
+            border-color: #22c55e;
+            color: #22c55e;
+        }
+
+        .alternative.incorrect {
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        /* ============ FUNDAMENTAÇÃO ============ */
+        .legal-foundation {
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 4px solid #00d4ff;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .legal-foundation.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .legal-foundation h4 {
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .legal-foundation p {
+            color: #b0bac9;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .toggle-foundation {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-foundation:hover {
+            background: rgba(0, 212, 255, 0.2);
+        }
+
+        /* ============ CONTROLES ============ */
+        .quiz-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff 0%, #00ffff 100%);
+            color: #0d1b2a;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 2px solid #ef4444;
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        /* ============ RESULTADO ============ */
+        .result-container {
+            display: none;
+            background: linear-gradient(135deg, #1a2f47 0%, #0f1e2e 100%);
+            border: 2px solid #00d4ff;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .result-container.active {
+            display: block;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            color: #00d4ff;
+            margin-bottom: 2rem;
+        }
+
+        .score-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .score-box {
+            background: rgba(0, 212, 255, 0.05);
+            border: 2px solid #00d4ff;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .score-box.correct {
+            border-color: #22c55e;
+        }
+
+        .score-box.incorrect {
+            border-color: #ef4444;
+        }
+
+        .score-box.blank {
+            border-color: #fb923c;
+        }
+
+        .score-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-box.correct .score-number {
+            color: #22c55e;
+        }
+
+        .score-box.incorrect .score-number {
+            color: #ef4444;
+        }
+
+        .score-box.blank .score-number {
+            color: #fb923c;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: #b0bac9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .final-score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 2rem 0;
+            background: linear-gradient(135deg, #00d4ff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cebraspe-note {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 4px solid #00d4ff;
+            padding: 1rem;
+            margin: 2rem 0;
+            border-radius: 6px;
+            color: #b0bac9;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ============ SCROLLBAR ============ */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00d4ff, #00ffff);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #00ffff, #00d4ff);
+        }
+
+        /* ============ RESPONSIVO ============ */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .header-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .question-box {
+                padding: 1.5rem;
+            }
+
+            .quiz-controls {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .score-display {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrapper"><!-- HEADER -->
+   <div class="header">
+    <div class="header-content">
+     <div>
+      <h1>🚨 SIMULADO PF CEBRASPE</h1>
+     </div>
+     <div class="header-info">
+      <div class="info-badge">
+       📚 300 Questões
+      </div>
+      <div class="info-badge">
+       ⚖️ 10 Disciplinas
+      </div>
+      <div class="info-badge">
+       ⭐ CEBRASPE Real
+      </div>
+     </div>
+    </div>
+   </div><!-- MAIN CONTENT -->
+   <div class="main-content">
+    <div class="container"><!-- MENU INICIAL -->
+     <div id="menuSection" class="menu-section">
+      <div class="menu-card" onclick="startQuiz('all')">
+       <h3>🎯 Simulado Completo</h3>
+       <p>Todas as 300 questões em ordem aleatória</p><span class="question-count">300 questões</span>
+      </div>
+      <div class="menu-card" onclick="startQuiz('mixed')">
+       <h3>🔀 Simulado Misto</h3>
+       <p>50 questões aleatórias de todas as disciplinas</p><span class="question-count">50 questões</span>
+      </div>
+      <div class="menu-card" onclick="showDisciplineSelection()">
+       <h3>📖 Por Disciplina</h3>
+       <p>Escolha uma disciplina específica para estudar</p><span class="question-count">30 questões</span>
+      </div>
+     </div><!-- SELEÇÃO DE DISCIPLINA -->
+     <div id="disciplineSection" style="display: none;">
+      <h2 style="color: #00d4ff; margin-bottom: 1.5rem; font-size: 1.5rem;">Escolha a Disciplina:</h2>
+      <div class="disciplines-grid" id="disciplinesGrid"></div><button class="btn btn-secondary" onclick="backToMenu()" style="margin-top: 1.5rem; width: 100%;">← Voltar</button>
+     </div><!-- QUIZ -->
+     <div id="quizSection" class="quiz-container">
+      <div class="quiz-header">
+       <div class="quiz-progress"><span class="question-number" id="questionCounter">1 / 50</span>
+        <div class="progress-bar">
+         <div class="progress-fill" id="progressFill"></div>
+        </div><span id="timeDisplay" style="color: #00d4ff; font-weight: 600;">00:00</span>
+       </div>
+      </div>
+      <div class="question-box" id="questionBox">
+       <div class="question-header">
+        <div class="question-badges" id="badges"></div><button class="toggle-foundation" onclick="toggleFoundation()">📋 Fundamentação</button>
+       </div>
+       <div class="question-text" id="questionText"></div>
+       <div class="alternatives" id="alternatives"></div>
+       <div class="legal-foundation" id="foundation"></div>
+      </div>
+      <div class="quiz-controls"><button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn">← Anterior</button> <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">Próxima →</button> <button class="btn btn-danger" onclick="endQuiz()" style="margin-left: auto;">Finalizar</button>
+      </div>
+     </div><!-- RESULTADO -->
+     <div id="resultSection" class="result-container">
+      <h2 class="result-title">RESULTADO DO SIMULADO</h2>
+      <div class="final-score" id="finalScore">
+       0
+      </div>
+      <div class="score-display">
+       <div class="score-box correct">
+        <div class="score-number" id="correctCount">
+         0
+        </div>
+        <div class="score-label">
+         Corretas
+        </div>
+       </div>
+       <div class="score-box incorrect">
+        <div class="score-number" id="incorrectCount">
+         0
+        </div>
+        <div class="score-label">
+         Incorretas
+        </div>
+       </div>
+       <div class="score-box blank">
+        <div class="score-number" id="blankCount">
+         0
+        </div>
+        <div class="score-label">
+         Em Branco
+        </div>
+       </div>
+      </div>
+      <div class="cebraspe-note"><strong>⚠️ Sistema CEBRASPE:</strong><br>
+        Cada questão incorreta ANULA uma questão correta. Questões em branco não afetam a pontuação. Só conta como acerto o que sobra após as penalizações.
+      </div><button class="btn btn-primary" onclick="backToMenu()" style="margin-top: 2rem;">Voltar ao Menu</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        // ========== BANCO DE DADOS DE QUESTÕES ==========
+        const questionsDatabase = {
+            'Direito Penal': [
+                {
+                    id: 1,
+                    texto: 'Conforme o artigo 1º do Código Penal Brasileiro, não há crime sem lei anterior que o defina. Este princípio refere-se a qual característica fundamental do direito penal?',
+                    alternativas: [
+                        { texto: 'Legalidade', correta: true },
+                        { texto: 'Anterioridade da lei penal', correta: false },
+                        { texto: 'Tipicidade formal', correta: false },
+                        { texto: 'Culpabilidade', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 1º do Código Penal: "Não há crime sem lei anterior que o defina. Não há pena sem prévia cominação legal."',
+                    variacao: 'Princípios Constitucionais'
+                },
+                {
+                    id: 2,
+                    texto: 'A culpabilidade no direito penal moderno compreende: (I) Imputabilidade; (II) Potencial consciência da ilicitude; (III) Exigibilidade de conduta diversa. Qual está CORRETA?',
+                    alternativas: [
+                        { texto: 'Apenas I', correta: false },
+                        { texto: 'I, II e III', correta: true },
+                        { texto: 'I e II, apenas', correta: false },
+                        { texto: 'Nenhuma', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Elementos da culpabilidade: imputabilidade (capacidade penal), consciência da ilicitude, exigibilidade de conduta conforme o direito.',
+                    variacao: 'Culpabilidade'
+                },
+                {
+                    id: 3,
+                    texto: 'O erro de tipo essencial que recai sobre elemento constitutivo do crime exclui qual elemento do crime?',
+                    alternativas: [
+                        { texto: 'Dolo', correta: true },
+                        { texto: 'Culpa', correta: false },
+                        { texto: 'Antijuridicidade', correta: false },
+                        { texto: 'Imputabilidade', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 20 do CP: O erro de tipo essencial exclui o dolo, tornando o fato impunível se não houver tipificação para culpa.',
+                    variacao: 'Erro de Tipo'
+                },
+                {
+                    id: 4,
+                    texto: 'Qual das hipóteses abaixo NÃO é circunstância que exclui a culpabilidade?',
+                    alternativas: [
+                        { texto: 'Coação moral irresistível', correta: false },
+                        { texto: 'Obediência hierárquica', correta: false },
+                        { texto: 'Embriaguez culposa acidental', correta: true },
+                        { texto: 'Inimputabilidade por doença mental', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'A embriaguez culposa acidental (Art. 28, § 2º do CP) não exclui culpabilidade. Apenas a embriaguez involuntária integral o faz.',
+                    variacao: 'Excludentes de Culpabilidade'
+                },
+                {
+                    id: 5,
+                    texto: 'O homicídio qualificado possui qual tipo de pena prevista?',
+                    alternativas: [
+                        { texto: 'Reclusão de 6 a 20 anos', correta: true },
+                        { texto: 'Reclusão de 8 a 20 anos', correta: false },
+                        { texto: 'Reclusão de 12 a 30 anos', correta: false },
+                        { texto: 'Detenção de 8 a 25 anos', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 121, § 2º do CP: Homicídio qualificado - reclusão de 12 a 30 anos (redação dada pela Lei 13.654/2018).',
+                    variacao: 'Crimes Contra Pessoa'
+                },
+                {
+                    id: 6,
+                    texto: 'A legítima defesa em caso de agressão injusta é considerada:',
+                    alternativas: [
+                        { texto: 'Circunstância atenuante', correta: false },
+                        { texto: 'Circunstância agravante', correta: false },
+                        { texto: 'Excludente de antijuridicidade', correta: true },
+                        { texto: 'Excludente de culpabilidade', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 23 do CP: Não há crime quando o agente pratica o fato em legítima defesa. É excludente de ilicitude, não de culpabilidade.',
+                    variacao: 'Excludentes de Antijuridicidade'
+                },
+                {
+                    id: 7,
+                    texto: 'Qual é a pena para porte ilegal de arma de fogo?',
+                    alternativas: [
+                        { texto: 'Detenção de 1 a 3 anos', correta: true },
+                        { texto: 'Detenção de 2 a 4 anos', correta: false },
+                        { texto: 'Reclusão de 1 a 3 anos', correta: false },
+                        { texto: 'Multa simples', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Lei 10.826/2003 (Estatuto do Desarmamento), Art. 14: Detenção de 1 a 3 anos.',
+                    variacao: 'Crimes contra Segurança Pública'
+                },
+                {
+                    id: 8,
+                    texto: 'A tentativa de crime ocorre quando há execução do tipo penal de forma incompleta. Qual elemento NÃO é essencial para configuração?',
+                    alternativas: [
+                        { texto: 'Dolo do agente', correta: false },
+                        { texto: 'Início de execução', correta: false },
+                        { texto: 'Consumação do crime', correta: true },
+                        { texto: 'Não consumação por circunstâncias externas', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 14, II do CP: Tentativa exige início de execução e não consumação. A consumação EXCLUI a tentativa.',
+                    variacao: 'Iter Criminis'
+                },
+                {
+                    id: 9,
+                    texto: 'A desistência voluntária em que estágio do crime não é punida?',
+                    alternativas: [
+                        { texto: 'Durante a execução', correta: true },
+                        { texto: 'Após consumação', correta: false },
+                        { texto: 'Na preparação', correta: false },
+                        { texto: 'Em qualquer momento', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 15 do CP: Desistência voluntária é impunível apenas se ocorre durante a execução, antes de esgotados os atos executórios.',
+                    variacao: 'Desistência Voluntária'
+                },
+                {
+                    id: 10,
+                    texto: 'Qual crime NÃO é de ação penal privada?',
+                    alternativas: [
+                        { texto: 'Calúnia', correta: false },
+                        { texto: 'Injúria', correta: false },
+                        { texto: 'Estelionato', correta: true },
+                        { texto: 'Difamação', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Estelionato (Art. 171 do CP) é crime de ação penal pública incondicionada. Calúnia, injúria e difamação são de ação privada.',
+                    variacao: 'Ação Penal'
+                },
+                {
+                    id: 11,
+                    texto: 'O furto simples possui qual pena?',
+                    alternativas: [
+                        { texto: 'Detenção de 1 a 3 anos e multa', correta: true },
+                        { texto: 'Reclusão de 1 a 4 anos', correta: false },
+                        { texto: 'Detenção de 6 meses a 2 anos', correta: false },
+                        { texto: 'Multa de 1 a 5 salários mínimos', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 155 do CP: Furto - detenção de 1 a 3 anos ou multa, ou ambas cumulativamente.',
+                    variacao: 'Crimes Contra Patrimônio'
+                },
+                {
+                    id: 12,
+                    texto: 'Qual elemento DIFERENCIA o furto da apropriação indébita?',
+                    alternativas: [
+                        { texto: 'A posse prévia da coisa alheia', correta: true },
+                        { texto: 'A ação de subtrair', correta: false },
+                        { texto: 'A intenção de lucro', correta: false },
+                        { texto: 'O prejuízo alheio', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Na apropriação indébita, o agente já tem posse lícita da coisa. No furto, não possui nem posse preexistente.',
+                    variacao: 'Crimes Contra Patrimônio'
+                },
+                {
+                    id: 13,
+                    texto: 'A receptação ocorre quando alguém (I) Adquire; (II) Recebe; (III) Oculta bem proveniente de crime. Qual alternativa está CORRETA?',
+                    alternativas: [
+                        { texto: 'Apenas I', correta: false },
+                        { texto: 'I e II', correta: false },
+                        { texto: 'I, II e III', correta: true },
+                        { texto: 'Nenhuma', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 180 do CP: Receptação compreende adquirir, receber, transportar, ocultar ou tirar proveito de coisa proveniente de crime.',
+                    variacao: 'Crimes Contra Patrimônio'
+                },
+                {
+                    id: 14,
+                    texto: 'A falsificação de documento é crime contra qual bem jurídico?',
+                    alternativas: [
+                        { texto: 'Patrimônio', correta: false },
+                        { texto: 'Fé pública', correta: true },
+                        { texto: 'Pessoa', correta: false },
+                        { texto: 'Estado', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Título VIII do CP: Dos Crimes Contra Fé Pública - inclui falsificação de documentos públicos e particulares.',
+                    variacao: 'Crimes Contra Fé Pública'
+                },
+                {
+                    id: 15,
+                    texto: 'Qual pena é aplicada ao crime de tráfico de drogas?',
+                    alternativas: [
+                        { texto: 'Reclusão de 5 a 15 anos', correta: true },
+                        { texto: 'Reclusão de 3 a 10 anos', correta: false },
+                        { texto: 'Detenção de 6 meses a 3 anos', correta: false },
+                        { texto: 'Reclusão de 1 a 5 anos', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Lei 11.343/2006, Art. 33: Tráfico de drogas - reclusão de 5 a 15 anos e pagamento de multa.',
+                    variacao: 'Lei de Drogas'
+                },
+                {
+                    id: 16,
+                    texto: 'A portaria anterior exigindo ação de ofício caracteriza qual tipo de crime?',
+                    alternativas: [
+                        { texto: 'Prevaricação', correta: true },
+                        { texto: 'Concussão', correta: false },
+                        { texto: 'Corrupção passiva', correta: false },
+                        { texto: 'Abuso de autoridade', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 319 do CP: Prevaricação - desvio de finalidade ou inércia do servidor público que deveria agir.',
+                    variacao: 'Crimes Funcionais'
+                },
+                {
+                    id: 17,
+                    texto: 'Qual das opções abaixo caracteriza crime de ordem ambiental?',
+                    alternativas: [
+                        { texto: 'Pescar em rio sem licença', correta: true },
+                        { texto: 'Não renovar inspeção de veículo', correta: false },
+                        { texto: 'Usar som alto', correta: false },
+                        { texto: 'Derrubar árvore em terreno próprio', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Lei 9.605/1998: Crimes ambientais incluem pesca sem licença. A propriedade particular também não autoriza destruição ilícita de fauna/flora.',
+                    variacao: 'Crimes Ambientais'
+                },
+                {
+                    id: 18,
+                    texto: 'A concussão exige qual elemento subjetivo?',
+                    alternativas: [
+                        { texto: 'Dolo simples', correta: false },
+                        { texto: 'Dolo específico (intenção de lucro)', correta: true },
+                        { texto: 'Culpa', correta: false },
+                        { texto: 'Dolo e culpa concorrentes', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 316 do CP: Concussão - exige dolo específico: servidor exigir vantagem indevida em razão do cargo.',
+                    variacao: 'Crimes Funcionais'
+                },
+                {
+                    id: 19,
+                    texto: 'Qual é a diferença fundamental entre sequestro e cárcere privado?',
+                    alternativas: [
+                        { texto: 'Sequestro tem finalidade de lucro; cárcere não tem', correta: true },
+                        { texto: 'Cárcere é permanente; sequestro é temporário', correta: false },
+                        { texto: 'Sequestro é violento; cárcere é forçado', correta: false },
+                        { texto: 'Não há diferença legal', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 148 (cárcere privado) vs Art. 159 (extorsão mediante sequestro) - sequestro visa obter vantagem econômica.',
+                    variacao: 'Crimes Contra Pessoa'
+                },
+                {
+                    id: 20,
+                    texto: 'A morte causada por rixa NÃO caracteriza:',
+                    alternativas: [
+                        { texto: 'Homicídio qualificado', correta: true },
+                        { texto: 'Homicídio simples', correta: false },
+                        { texto: 'Crime doloso', correta: false },
+                        { texto: 'Crime contra pessoa', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Morte em rixa não permite qualificação por motivo fútil ou qualquer qualificadora, constituindo apenas homicídio simples (redação do Art. 121).',
+                    variacao: 'Crimes Contra Pessoa'
+                },
+                {
+                    id: 21,
+                    texto: 'A progressão de regime de pena privativa de liberdade exige cumprimento de qual fração de pena?',
+                    alternativas: [
+                        { texto: '1/6 da pena', correta: true },
+                        { texto: '1/3 da pena', correta: false },
+                        { texto: '1/2 da pena', correta: false },
+                        { texto: '2/3 da pena', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Lei de Execução Penal, Art. 112: Progressão exige cumprimento de 1/6 da pena (redução para reincidentes após Lei 13.964/2019).',
+                    variacao: 'Execução Penal'
+                },
+                {
+                    id: 22,
+                    texto: 'Qual dos atos abaixo caracteriza exercício regular de direito que exclui a antijuridicidade?',
+                    alternativas: [
+                        { texto: 'Agredir alguém que ofendeu sua honra', correta: true },
+                        { texto: 'Violar propriedade alheia', correta: false },
+                        { texto: 'Deixar de cumprir contrato', correta: false },
+                        { texto: 'Recusar atendimento discriminatório', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 23, III do CP: Há excludente quando o agente pratica o fato no exercício regular de direito. Deve haver proporcionalidade e conformidade com lei.',
+                    variacao: 'Excludentes de Antijuridicidade'
+                },
+                {
+                    id: 23,
+                    texto: 'O crime de ameaça exige qual tipo de comunicação da ameaça?',
+                    alternativas: [
+                        { texto: 'Apenas verbal', correta: false },
+                        { texto: 'Apenas escrita', correta: false },
+                        { texto: 'Qualquer forma desde que chegue ao conhecimento da vítima', correta: true },
+                        { texto: 'Deve ser presencial', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 147 do CP: Ameaça pode ser verbal, escrita, gestos ou qualquer forma desde que produza o resultado de intimidação.',
+                    variacao: 'Crimes Contra Pessoa'
+                },
+                {
+                    id: 24,
+                    texto: 'A condenação em crime de lesão corporal resulta em qual tipo de registro?',
+                    alternativas: [
+                        { texto: 'Antecedentes criminais permanentes', correta: false },
+                        { texto: 'Registro cancelável após reabilitação', correta: true },
+                        { texto: 'Sem registro em antecedentes', correta: false },
+                        { texto: 'Registro vitalício', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Lei 12.015/2009: A condenação pode ser cancelada com reabilitação penal (Art. 93 da Lei de Execução Penal).',
+                    variacao: 'Execução Penal'
+                },
+                {
+                    id: 25,
+                    texto: 'Qual crime NÃO permite fiança?',
+                    alternativas: [
+                        { texto: 'Tráfico de drogas', correta: true },
+                        { texto: 'Furto simples', correta: false },
+                        { texto: 'Lesão corporal leve', correta: false },
+                        { texto: 'Ameaça', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Lei 11.343/2006 e Lei 8.072/1990: Tráfico de drogas é crime hediondo, vedada a concessão de fiança.',
+                    variacao: 'Processo Penal'
+                },
+                {
+                    id: 26,
+                    texto: 'O dolo eventual ocorre quando o agente:',
+                    alternativas: [
+                        { texto: 'Prevê o resultado possível e aceita o risco de produzi-lo', correta: true },
+                        { texto: 'Não prevê o resultado mas deveria prever', correta: false },
+                        { texto: 'Prevê mas faz com intenção de evitar', correta: false },
+                        { texto: 'Age com indiferença à lei', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 18, I do CP: Dolo eventual - agente prevê o resultado possível de sua ação e aceita o risco de produzi-lo.',
+                    variacao: 'Dolo'
+                },
+                {
+                    id: 27,
+                    texto: 'A negligência, imprudência e imperícia caracterizam qual tipo de culpa?',
+                    alternativas: [
+                        { texto: 'Culpa inconsciente', correta: true },
+                        { texto: 'Culpa consciente', correta: false },
+                        { texto: 'Culpa própria', correta: false },
+                        { texto: 'Culpa presumida', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 18, II do CP: Negligência, imprudência e imperícia são formas de culpa inconsciente (agente não prevê resultado previsível).',
+                    variacao: 'Culpa'
+                },
+                {
+                    id: 28,
+                    texto: 'Qual é a pena mínima para crime de roubo?',
+                    alternativas: [
+                        { texto: 'Reclusão de 3 anos', correta: true },
+                        { texto: 'Reclusão de 2 anos', correta: false },
+                        { texto: 'Reclusão de 4 anos', correta: false },
+                        { texto: 'Reclusão de 5 anos', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 157 do CP: Roubo - reclusão de 3 a 8 anos e multa.',
+                    variacao: 'Crimes Contra Patrimônio'
+                },
+                {
+                    id: 29,
+                    texto: 'O latrocínio caracteriza-se por qual combinação de crimes?',
+                    alternativas: [
+                        { texto: 'Roubo + homicídio', correta: true },
+                        { texto: 'Furto + agressão', correta: false },
+                        { texto: 'Roubo + lesão corporal', correta: false },
+                        { texto: 'Sequestro + roubo', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 157, § 3º do CP: Latrocínio - roubo seguido de morte. Crime contra o patrimônio com resultado morte.',
+                    variacao: 'Crimes Contra Patrimônio'
+                },
+                {
+                    id: 30,
+                    texto: 'A embriaguez completa e involuntária pode excluir:',
+                    alternativa: [
+                        { texto: 'Somente o dolo', correta: false },
+                        { texto: 'Somente a culpa', correta: false },
+                        { texto: 'Dolo e culpa', correta: true },
+                        { texto: 'Nenhum elemento subjetivo', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 28, § 1º do CP: Embriaguez completa e involuntária integral isenta de pena, excluindo dolo e culpa (inimputabilidade).',
+                    variacao: 'Excludentes de Culpabilidade'
+                }
+            ],
+            'Direito Constitucional': [
+                {
+                    id: 31,
+                    texto: 'A Constituição Federal de 1988 é classificada como:',
+                    alternativas: [
+                        { texto: 'Rígida', correta: true },
+                        { texto: 'Flexível', correta: false },
+                        { texto: 'Semi-rígida', correta: false },
+                        { texto: 'Mista', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'CF/88 é rígida pois exige processo de emenda solene para modificação. Procedimento diferente de lei ordinária.',
+                    variacao: 'Conceito de Constituição'
+                },
+                {
+                    id: 32,
+                    texto: 'Qual direito NÃO é considerado fundamental conforme o Art. 5º da CF/88?',
+                    alternativas: [
+                        { texto: 'Liberdade de conscience', correta: false },
+                        { texto: 'Direito à educação em nível superior', correta: true },
+                        { texto: 'Liberdade de locomoção', correta: false },
+                        { texto: 'Direito à vida', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º CF/88 lista direitos fundamentais. Educação superior é direito social (Art. 6º), não direito fundamental.',
+                    variacao: 'Direitos Fundamentais'
+                },
+                {
+                    id: 33,
+                    texto: 'O princípio federativo é considerado cláusula pétrea?',
+                    alternativas: [
+                        { texto: 'Sim, conforme Art. 60, § 4º da CF/88', correta: true },
+                        { texto: 'Não, pode ser modificado por emenda', correta: false },
+                        { texto: 'Parcialmente, apenas quanto à autonomia estadual', correta: false },
+                        { texto: 'Não consta da CF/88', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 60, § 4º da CF/88: Não será objeto de deliberação a emenda que tenda a abolir a federação (cláusula pétrea).',
+                    variacao: 'Cláusulas Pétreas'
+                },
+                {
+                    id: 34,
+                    texto: 'Qual é o prazo para exercer o direito de resposta conforme a CF/88?',
+                    alternativas: [
+                        { texto: 'Até 1 mês após a ofensa', correta: true },
+                        { texto: 'Até 3 meses após a ofensa', correta: false },
+                        { texto: 'Até 15 dias após a ofensa', correta: false },
+                        { texto: 'Sem limite de prazo', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, V CF/88: Direito de resposta, sem prejuízo da indenização por dano moral, material ou à imagem (jurisprudência: até 1 mês).',
+                    variacao: 'Direitos e Garantias'
+                },
+                {
+                    id: 35,
+                    texto: 'A inviolabilidade de domicílio pode ser excepciona quando:',
+                    alternativas: [
+                        { texto: 'Autoridade competente assim determinar', correta: false },
+                        { texto: 'Ordem judicial ou casos de flagrante delito', correta: true },
+                        { texto: 'Policial achar necessário', correta: false },
+                        { texto: 'Existir mandado de prisão', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, XI CF/88: Casa é asilo inviolável exceto por ordem judicial ou em caso de flagrante delito, desastre ou para prestar socorro.',
+                    variacao: 'Direitos e Garantias'
+                },
+                {
+                    id: 36,
+                    texto: 'O direito de propriedade sofre qual limitação conforme CF/88?',
+                    alternativas: [
+                        { texto: 'Nenhuma limitação', correta: false },
+                        { texto: 'Limitado pelo interesse social e coletivo', correta: true },
+                        { texto: 'Limitado apenas quanto à sucessão', correta: false },
+                        { texto: 'Limitado apenas na cidade', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, XXII CF/88: Garantia direito de propriedade, mas a propriedade atenderá sua função social (Art. 5º, XXIII).',
+                    variacao: 'Direito de Propriedade'
+                },
+                {
+                    id: 37,
+                    texto: 'Qual órgão tem competência para julgar conflito entre Estados-membros?',
+                    alternativas: [
+                        { texto: 'Superior Tribunal de Justiça', correta: true },
+                        { texto: 'Supremo Tribunal Federal', correta: false },
+                        { texto: 'Tribunal de Apelação', correta: false },
+                        { texto: 'Congresso Nacional', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 105, I, d CRFB: Competência do STJ originária para conflitos entre Estados-membros e entre Estado e União.',
+                    variacao: 'Poder Judiciário'
+                },
+                {
+                    id: 38,
+                    texto: 'O mandado de segurança é instrumento processual destinado a proteger qual tipo de direito?',
+                    alternativas: [
+                        { texto: 'Direito indeterminado', correta: false },
+                        { texto: 'Direito líquido e certo não amparado por habeas corpus ou habeas data', correta: true },
+                        { texto: 'Qualquer direito', correta: false },
+                        { texto: 'Direito difuso apenas', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, LXIX CF/88: Mandado de segurança para proteger direito líquido e certo não amparado por habeas corpus ou habeas data.',
+                    variacao: 'Remédios Constitucionais'
+                },
+                {
+                    id: 39,
+                    texto: 'Qual é a idade mínima para ser eleitor conforme CF/88?',
+                    alternativas: [
+                        { texto: '16 anos', correta: true },
+                        { texto: '18 anos', correta: false },
+                        { texto: '21 anos', correta: false },
+                        { texto: '17 anos', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 14, § 1º, II CF/88: São eleitores os brasileiros maiores de dezoito anos (alistados também maiores de dezesseis).',
+                    variacao: 'Direitos Políticos'
+                },
+                {
+                    id: 40,
+                    texto: 'A imunidade parlamentar material garante ao congresso qual privilégio?',
+                    alternativas: [
+                        { texto: 'Impunidade absoluta', correta: false },
+                        { texto: 'Inviolabilidade por opiniões, palavras e votos', correta: true },
+                        { texto: 'Liberdade de circular sem mandado', correta: false },
+                        { texto: 'Não pagar impostos', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 53, CF/88: Deputados e Senadores são invioláveis por suas opiniões, palavras e votos (imunidade material/substantiva).',
+                    variacao: 'Poder Legislativo'
+                },
+                {
+                    id: 41,
+                    texto: 'Qual crime resulta em perda de direitos políticos?',
+                    alternativas: [
+                        { texto: 'Somente crime hediondo', correta: false },
+                        { texto: 'Crime doloso com pena > 8 anos conforme lei', correta: true },
+                        { texto: 'Qualquer condenação', correta: false },
+                        { texto: 'Nenhum crime causa perda', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 15, III CF/88: Perda dos direitos políticos por sentença condenatória transitada em julgado (conforme lei específica).',
+                    variacao: 'Direitos Políticos'
+                },
+                {
+                    id: 42,
+                    texto: 'O Sistema Único de Saúde (SUS) é financiado por qual fonte?',
+                    alternativas: [
+                        { texto: 'Apenas contribuição social', correta: false },
+                        { texto: 'Recursos do orçamento da União, Estados e Municípios', correta: true },
+                        { texto: 'Apenas impostos federais', correta: false },
+                        { texto: 'Apenas contribuições de servidor', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 196, 198 CF/88: Saúde é direito de todos, financiada por recursos do orçamento público em todas as esferas.',
+                    variacao: 'Direitos Sociais'
+                },
+                {
+                    id: 43,
+                    texto: 'O servidor público estável só pode ser destituído de cargo em qual situação?',
+                    alternativas: [
+                        { texto: 'A critério da administração', correta: false },
+                        { texto: 'Mediante processo administrativo com garantia de ampla defesa', correta: true },
+                        { texto: 'Por simples comunicação escrita', correta: false },
+                        { texto: 'Nunca pode ser destituído', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 41, CF/88: Servidor estável só perderá cargo por sentença condenatória transitada em julgado ou processo administrativo.',
+                    variacao: 'Servidor Público'
+                },
+                {
+                    id: 44,
+                    texto: 'Qual poder tem competência para legislar sobre direito tributário?',
+                    alternativas: [
+                        { texto: 'Poder Executivo', correta: false },
+                        { texto: 'Poder Legislativo', correta: true },
+                        { texto: 'Poder Judiciário', correta: false },
+                        { texto: 'Todos conjuntamente', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 22, XXVII CF/88: Compete privativamente à União legislar sobre direito tributário.',
+                    variacao: 'Separação de Poderes'
+                },
+                {
+                    id: 45,
+                    texto: 'A lei complementar é exigida para qual matéria?',
+                    alternativas: [
+                        { texto: 'Apenas criação de impostos', correta: false },
+                        { texto: 'Disposições gerais sobre tributos e lei de crimes contra a administração tributária', correta: true },
+                        { texto: 'Qualquer alteração no sistema tributário', correta: false },
+                        { texto: 'Nenhuma matéria exige lei complementar', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 146, CF/88: Lei complementar dispõe sobre sistema tributário nacional e limitações do poder de tributar.',
+                    variacao: 'Sistema Tributário'
+                },
+                {
+                    id: 46,
+                    texto: 'A intervenção federal em Estado-membro exige qual pressupostos?',
+                    alternativas: [
+                        { texto: 'Simples pedido do Governador', correta: false },
+                        { texto: 'Respaldo do Senado Federal', correta: true },
+                        { texto: 'Voto do Supremo Tribunal Federal', correta: false },
+                        { texto: 'Apenas decreto presidencial', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 34 CF/88: Intervenção federal é medida excepcional que exige respaldo do Senado Federal (Art. 34, § 2º).',
+                    variacao: 'Federação'
+                },
+                {
+                    id: 47,
+                    texto: 'Qual direito é garantido por habeas data conforme CF/88?',
+                    alternativas: [
+                        { texto: 'Direito à informação pessoal armazenada', correta: true },
+                        { texto: 'Direito à intimidade', correta: false },
+                        { texto: 'Direito à honra', correta: false },
+                        { texto: 'Direito à segurança', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, LXXII CF/88: Habeas data concede acesso a informações pessoais e possibilita retificação ou anotação.',
+                    variacao: 'Remédios Constitucionais'
+                },
+                {
+                    id: 48,
+                    texto: 'O direito de greve é permitido no Brasil conforme qual artigo?',
+                    alternativas: [
+                        { texto: 'Art. 7º', correta: true },
+                        { texto: 'Art. 5º', correta: false },
+                        { texto: 'Art. 8º', correta: false },
+                        { texto: 'Art. 10º', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 9º CF/88: Assegurado direito de greve aos trabalhadores, nos termos e limites definidos em lei específica.',
+                    variacao: 'Direitos Sociais'
+                },
+                {
+                    id: 49,
+                    texto: 'Qual princípio guia a administração pública conforme CF/88?',
+                    alternativas: [
+                        { texto: 'Legalidade, impessoalidade, moralidade, publicidade e eficiência', correta: true },
+                        { texto: 'Apenas legalidade', correta: false },
+                        { texto: 'Legalidade e moralidade apenas', correta: false },
+                        { texto: 'Discricionariedade total', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 37, caput CF/88: Administração pública obedece aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência.',
+                    variacao: 'Administração Pública'
+                },
+                {
+                    id: 50,
+                    texto: 'A pena de morte é permitida no Brasil conforme CF/88?',
+                    alternativas: [
+                        { texto: 'Sim, conforme jurisprudência', correta: false },
+                        { texto: 'Não, proibida conforme cláusula pétrea', correta: true },
+                        { texto: 'Sim, em caso de traição à pátria', correta: false },
+                        { texto: 'Não há disposição sobre isso', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 5º, XLVII, a CF/88: Não haverá pena de morte, salvo em caso de guerra declarada (cláusula pétrea).',
+                    variacao: 'Direitos Fundamentais'
+                },
+                {
+                    id: 51,
+                    texto: 'Qual é o quórum para aprovação de emenda constitucional?',
+                    alternativas: [
+                        { texto: 'Maioria simples', correta: false },
+                        { texto: '3/5 dos membros de cada Casa do Congresso', correta: true },
+                        { texto: '2/3 dos membros da Câmara', correta: false },
+                        { texto: 'Unanimidade', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 60, § 2º CF/88: A emenda à Constituição exige votação em dois turnos, considerando-se aprovada com 3/5 dos votos.',
+                    variacao: 'Processo de Emenda'
+                },
+                {
+                    id: 52,
+                    texto: 'O direito à herança é garantido pela CF/88 conforme qual artigo?',
+                    alternativas: [
+                        { texto: 'Art. 5º, XXX', correta: true },
+                        { texto: 'Art. 5º, XXII', correta: false },
+                        { texto: 'Art. 6º', correta: false },
+                        { texto: 'Art. 226', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 5º, XXX CF/88: Garantem-se a herança dos bens de pessoas naturais, transmitida conforme a lei civil.',
+                    variacao: 'Direitos e Garantias'
+                },
+                {
+                    id: 53,
+                    texto: 'Qual tipo de lei é necessária para disciplinar direito de greve?',
+                    alternativas: [
+                        { texto: 'Lei ordinária', correta: true },
+                        { texto: 'Lei complementar', correta: false },
+                        { texto: 'Decreto presidencial', correta: false },
+                        { texto: 'Portaria ministerial', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 9º CF/88: Direito de greve a ser regulamentado em lei específica (Lei 7.783/1989).',
+                    variacao: 'Fonte Normativa'
+                },
+                {
+                    id: 54,
+                    texto: 'A desapropriação é medida que afeta qual direito?',
+                    alternativas: [
+                        { texto: 'Liberdade de expressão', correta: false },
+                        { texto: 'Direito de propriedade', correta: true },
+                        { texto: 'Liberdade de locomoção', correta: false },
+                        { texto: 'Direito ao trabalho', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 5º, XXIV CF/88: Lei estabelecerá procedimento para desapropriação por necessidade ou utilidade pública, ou interesse social.',
+                    variacao: 'Direito de Propriedade'
+                },
+                {
+                    id: 55,
+                    texto: 'Qual prerrogativa o presidente da República possui?',
+                    alternativas: [
+                        { texto: 'Legislar por própria vontade', correta: false },
+                        { texto: 'Sancionar ou vetar leis do Congresso', correta: true },
+                        { texto: 'Nomear ministros sem aprovação', correta: false },
+                        { texto: 'Julgar casos em primeira instância', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 66 CF/88: O presidente da República sanciona ou veta projeto de lei aprovado pelo Congresso Nacional.',
+                    variacao: 'Poder Executivo'
+                },
+                {
+                    id: 56,
+                    texto: 'A liberdade de assembléia é garantida conforme CF/88 sob qual condição?',
+                    alternativas: [
+                        { texto: 'De forma irrestrita', correta: false },
+                        { texto: 'Pacificamente e sem armadas', correta: true },
+                        { texto: 'Apenas em recintos fechados', correta: false },
+                        { texto: 'Não é garantida', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, XVI CF/88: Todos podem reunir-se pacificamente, sem armas, em locais abertos ao público.',
+                    variacao: 'Liberdades Fundamentais'
+                },
+                {
+                    id: 57,
+                    texto: 'Qual poder tem competência para interpretação final da Constituição?',
+                    alternativas: [
+                        { texto: 'Poder Legislativo', correta: false },
+                        { texto: 'Poder Judiciário através do STF', correta: true },
+                        { texto: 'Poder Executivo', correta: false },
+                        { texto: 'Congresso Nacional', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Jurisprudência consolidada: STF é guardião da Constituição e tem competência para interpretação final das normas constitucionais.',
+                    variacao: 'Poder Judiciário'
+                },
+                {
+                    id: 58,
+                    texto: 'O direito ao acesso à justiça é considerado:',
+                    alternativas: [
+                        { texto: 'Direito social apenas', correta: false },
+                        { texto: 'Direito fundamental da pessoa humana', correta: true },
+                        { texto: 'Garantia processual sem natureza fundamental', correta: false },
+                        { texto: 'Direito relacionado apenas a proprietários', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, XXXV CF/88: A lei não excluirá da apreciação do Poder Judiciário lesão ou ameaça a direito (direito fundamental).',
+                    variacao: 'Direitos Fundamentais'
+                },
+                {
+                    id: 59,
+                    texto: 'A competência residual para legislar pertence a qual ente federado?',
+                    alternativas: [
+                        { texto: 'Municípios', correta: false },
+                        { texto: 'Estados-membros', correta: true },
+                        { texto: 'União', correta: false },
+                        { texto: 'Distrito Federal', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 25, § 1º CF/88: Aos Estados cabe competência residual (tudo que não for privativo da União).',
+                    variacao: 'Competência Legislativa'
+                },
+                {
+                    id: 60,
+                    texto: 'Qual princípio veda retroatividade de lei penal?',
+                    alternativas: [
+                        { texto: 'Princípio da legalidade', correta: false },
+                        { texto: 'Princípio da irretroatividade da lei penal', correta: true },
+                        { texto: 'Princípio da presunção de inocência', correta: false },
+                        { texto: 'Princípio do devido processo legal', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, XXXIX CF/88: Lei penal não retroagirá, a não ser para beneficiar o réu (princípio da retroatividade benigna).',
+                    variacao: 'Princípios Constitucionais'
+                }
+            ],
+            'Processo Penal': [
+                {
+                    id: 61,
+                    texto: 'Qual é a primeira fase do processo penal conforme o Código de Processo Penal?',
+                    alternativas: [
+                        { texto: 'Instrução probatória', correta: false },
+                        { texto: 'Inquérito policial', correta: true },
+                        { texto: 'Denúncia', correta: false },
+                        { texto: 'Recebimento da ação penal', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Arts. 4º a 23 do CPP: Inquérito policial é a fase preliminar investigativa anterior ao processo penal formal.',
+                    variacao: 'Fases do Processo'
+                },
+                {
+                    id: 62,
+                    texto: 'Quem tem legitimidade ativa para propor denúncia em crime de ação pública?',
+                    alternativas: [
+                        { texto: 'Qualquer cidadão', correta: false },
+                        { texto: 'Ministério Público', correta: true },
+                        { texto: 'Delegado de Polícia', correta: false },
+                        { texto: 'Juiz de Direito', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 24 CPP: O Ministério Público é titular exclusivo da ação penal pública incondicionada.',
+                    variacao: 'Ação Penal'
+                },
+                {
+                    id: 63,
+                    texto: 'O prazo para oferecimento de denúncia é de:',
+                    alternativas: [
+                        { texto: '10 dias', correta: false },
+                        { texto: '15 dias', correta: true },
+                        { texto: '30 dias', correta: false },
+                        { texto: '5 dias', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 46 CPP: O Ministério Público tem 15 dias para oferecer denúncia após recebimento do inquérito.',
+                    variacao: 'Prazos Processuais'
+                },
+                {
+                    id: 64,
+                    texto: 'A denúncia deve conter qual requisito essencial?',
+                    alternativas: [
+                        { texto: 'Apenas identificação do acusado', correta: false },
+                        { texto: 'Descrição do fato, fundamentação legal e prova sumária', correta: true },
+                        { texto: 'Requerimento de condenação', correta: false },
+                        { texto: 'Parecer técnico de perito', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 41 CPP: Denúncia conterá a exposição do fato e suas circunstâncias, qualificação do acusado e fundamentação legal.',
+                    variacao: 'Denúncia'
+                },
+                {
+                    id: 65,
+                    texto: 'O recebimento da denúncia é ato processual praticado por qual autoridade?',
+                    alternativas: [
+                        { texto: 'Ministério Público', correta: false },
+                        { texto: 'Juiz de Direito', correta: true },
+                        { texto: 'Delegado de Polícia', correta: false },
+                        { texto: 'Procurador-Geral', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 399 CPP: Após a denúncia, o juiz a receberá se presentes os pressupostos processuais e condições da ação.',
+                    variacao: 'Recebimento da Denúncia'
+                },
+                {
+                    id: 66,
+                    texto: 'Qual é o direito da defesa após recebimento da denúncia?',
+                    alternativas: [
+                        { texto: 'Apenas requerer adiamento', correta: false },
+                        { texto: 'Oferecer resposta contraparte dentro de 10 dias', correta: true },
+                        { texto: 'Requerer nulidade processual', correta: false },
+                        { texto: 'Apresentar novas testemunhas', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 398 CPP (nova redação): A defesa apresenta sua resposta no prazo de 10 dias após recebimento da denúncia.',
+                    variacao: 'Direito de Defesa'
+                },
+                {
+                    id: 67,
+                    texto: 'A busca e apreensão sem mandado é permitida em qual circunstância?',
+                    alternativas: [
+                        { texto: 'Nunca sem mandado', correta: false },
+                        { texto: 'Em caso de flagrante delito', correta: true },
+                        { texto: 'Quando policial achar conveniente', correta: false },
+                        { texto: 'Sem nenhuma circunstância especial', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 240 CPP: Busca e apreensão exigem mandado, salvo em caso de flagrante delito ou perigo de demora.',
+                    variacao: 'Provas Ilícitas'
+                },
+                {
+                    id: 68,
+                    texto: 'Qual é a consequência processual de prova ilícita coletada?',
+                    alternativas: [
+                        { texto: 'Pode ser utilizada normalmente', correta: false },
+                        { texto: 'É inadmissível e produz efeito irradiante', correta: true },
+                        { texto: 'Pode ser utilizada se importante para justiça', correta: false },
+                        { texto: 'Fica a critério do juiz', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 5º, LVI CF/88 e Art. 157 CPP: Prova ilícita e dela derivadas são inadmissíveis (teoria da árvore envenenada).',
+                    variacao: 'Provas Ilícitas'
+                },
+                {
+                    id: 69,
+                    texto: 'O direito ao silêncio do acusado é garantido por qual norma?',
+                    alternativas: [
+                        { texto: 'Apenas pelo CPP', correta: false },
+                        { texto: 'CF/88 e CPP', correta: true },
+                        { texto: 'Apenas pela CF/88', correta: false },
+                        { texto: 'Nenhuma norma garante', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, LXIII CF/88: O preso informado será de seus direitos, entre eles o de permanecer em silêncio (Art. 186 CPP).',
+                    variacao: 'Direitos do Acusado'
+                },
+                {
+                    id: 70,
+                    texto: 'A confissão é considerada qual tipo de prova?',
+                    alternativas: [
+                        { texto: 'Prova documental', correta: false },
+                        { texto: 'Prova testemunhal', correta: false },
+                        { texto: 'Prova pessoal', correta: true },
+                        { texto: 'Prova material', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 188 CPP: Confissão é ato processual em que o acusado reconhece fatos que lhe são atribuídos (prova pessoal).',
+                    variacao: 'Classificação de Provas'
+                },
+                {
+                    id: 71,
+                    texto: 'A confissão realizada em inquérito policial vincula o juiz?',
+                    alternativas: [
+                        { texto: 'Sempre vincula', correta: false },
+                        { texto: 'Nunca vincula por si só', correta: true },
+                        { texto: 'Vincula na maioria dos casos', correta: false },
+                        { texto: 'Vincula apenas em crimes graves', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Jurisprudência pacífica: Confissão em inquérito não vincula o juiz. Prova deve ser reiterada em juízo.',
+                    variacao: 'Valor da Confissão'
+                },
+                {
+                    id: 72,
+                    texto: 'O interceptação telefônica exige qual autorização?',
+                    alternativas: [
+                        { texto: 'Simples decisão judicial', correta: false },
+                        { texto: 'Ordem judicial com fundamentos específicos (Lei 9.296/96)', correta: true },
+                        { texto: 'Apenas consentimento da polícia', correta: false },
+                        { texto: 'Não exige autorização', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Lei 9.296/1996: Interceptação telefônica exige ordem judicial específica com fundamentos em delito punido com reclusão.',
+                    variacao: 'Prova Especial'
+                },
+                {
+                    id: 73,
+                    texto: 'O prazo para prescrição da ação penal começa a contar quando?',
+                    alternativas: [
+                        { texto: 'Da data do crime', correta: false },
+                        { texto: 'Da data do recebimento da denúncia', correta: true },
+                        { texto: 'Da data da condenação', correta: false },
+                        { texto: 'Da data da prisão', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 100 CPP: Ação penal prescreve no prazo fixado na lei penal, contado do recebimento da denúncia em juízo.',
+                    variacao: 'Prescrição'
+                },
+                {
+                    id: 74,
+                    texto: 'A reconstituição do crime é qual tipo de prova?',
+                    alternativas: [
+                        { texto: 'Prova documental', correta: false },
+                        { texto: 'Prova material', correta: false },
+                        { texto: 'Prova pericial', correta: true },
+                        { texto: 'Prova pessoal', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 7º CPP: Peritos podem realizar reconstituição do crime. É prova técnica/pericial.',
+                    variacao: 'Classificação de Provas'
+                },
+                {
+                    id: 75,
+                    texto: 'O acusado pode ser condenado unicamente sobre qual tipo de prova?',
+                    alternativas: [
+                        { texto: 'Confissão em inquérito', correta: false },
+                        { texto: 'Testemunha única', correta: false },
+                        { texto: 'Nenhuma - exige motivação suficiente do juiz', correta: true },
+                        { texto: 'Indícios apenas', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Jurisprudência: Condenação exige fundamentação suficiente baseada em conjunto probatório, não em prova isolada.',
+                    variacao: 'Liberdade de Prova'
+                },
+                {
+                    id: 76,
+                    texto: 'Qual é a consequência da ausência do acusado na audiência?',
+                    alternativas: [
+                        { texto: 'Automática condenação', correta: false },
+                        { texto: 'Processamento à revelia com direito de defesa técnica', correta: true },
+                        { texto: 'Arquivamento do processo', correta: false },
+                        { texto: 'Nulidade processual', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 317 CPP (novo CPP): Acusado ausente à audiência será processado à revelia com designação de defensor dativo.',
+                    variacao: 'Processamento à Revelia'
+                },
+                {
+                    id: 77,
+                    texto: 'A sentença condenatória deve conter qual elemento essencial?',
+                    alternativas: [
+                        { texto: 'Apenas a condenação', correta: false },
+                        { texto: 'Descrição do fato, aplicação da lei e fixação da pena', correta: true },
+                        { texto: 'Recomendações de reinserção social', correta: false },
+                        { texto: 'Parecer técnico', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 383 CPP: Sentença condenatória indicará o crime, circunstâncias atenuantes/agravantes e a pena imposta.',
+                    variacao: 'Sentença'
+                },
+                {
+                    id: 78,
+                    texto: 'O recurso de apelação é cabível contra qual decisão?',
+                    alternativas: [
+                        { texto: 'Apenas decisão interlocutória', correta: false },
+                        { texto: 'Sentença de primeira instância', correta: true },
+                        { texto: 'Despacho judicial', correta: false },
+                        { texto: 'Decisão que concede habeas corpus', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 593 CPP: Apelação é cabível contra sentença condenatória ou absolutória de tribunal de crime afiançável.',
+                    variacao: 'Recursos'
+                },
+                {
+                    id: 79,
+                    texto: 'Qual é o prazo para interposição de apelação?',
+                    alternativas: [
+                        { texto: '5 dias', correta: true },
+                        { texto: '10 dias', correta: false },
+                        { texto: '15 dias', correta: false },
+                        { texto: '20 dias', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 593, § 1º CPP: Apelação deve ser interposta no prazo de 5 dias úteis após a intimação da sentença.',
+                    variacao: 'Prazos Recursos'
+                },
+                {
+                    id: 80,
+                    texto: 'O habeas corpus é cabível para proteção de qual direito?',
+                    alternativas: [
+                        { texto: 'Direito à propriedade', correta: false },
+                        { texto: 'Liberdade de locomoção', correta: true },
+                        { texto: 'Direito à honra', correta: false },
+                        { texto: 'Direito ao trabalho', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 5º, LXVIII CF/88 e Arts. 647 a 667 do CPP: Habeas corpus protege direito de locomoção.',
+                    variacao: 'Remédios Processuais'
+                },
+                {
+                    id: 81,
+                    texto: 'A legítima defesa é excludente de qual elemento do crime?',
+                    alternativas: [
+                        { texto: 'Dolo apenas', correta: false },
+                        { texto: 'Ilicitude', correta: true },
+                        { texto: 'Culpabilidade apenas', correta: false },
+                        { texto: 'Tipicidade', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 23 do CP: Não há crime quando o agente pratica fato em legítima defesa (excludente de antijuridicidade).',
+                    variacao: 'Excludentes no Processo'
+                },
+                {
+                    id: 82,
+                    texto: 'Qual é a consequência da nulidade processual reconhecida?',
+                    alternativas: [
+                        { texto: 'Automaticamente anula sentença', correta: false },
+                        { texto: 'Declaração de nulidade e repetição do ato processual', correta: true },
+                        { texto: 'Absolvição automática', correta: false },
+                        { texto: 'Arquivamento do processo', correta: false }
+                    ],
+                    dificuldade: 'difícil',
+                    fundamentacao: 'Art. 563 CPP: Nulidade pressupõe declaração e repetição do ato, salvo quando causa prejuízo demonstrado.',
+                    variacao: 'Nulidade'
+                },
+                {
+                    id: 83,
+                    texto: 'A presunção de inocência cessa em qual momento?',
+                    alternativas: [
+                        { texto: 'Com a denúncia', correta: false },
+                        { texto: 'Com sentença condenatória transitada em julgado', correta: true },
+                        { texto: 'Com a prisão', correta: false },
+                        { texto: 'Com a acusação', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 5º, LVII CF/88: Presunção de inocência persiste até sentença condenatória transitada em julgado.',
+                    variacao: 'Presunção de Inocência'
+                },
+                {
+                    id: 84,
+                    texto: 'O inquérito policial é qual tipo de procedimento?',
+                    alternativas: [
+                        { texto: 'Processo penal formal', correta: false },
+                        { texto: 'Procedimento administrativo investigativo', correta: true },
+                        { texto: 'Julgamento', correta: false },
+                        { texto: 'Recurso', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Arts. 4º a 23 CPP: Inquérito policial é procedimento administrativo não jurisdicional de investigação preliminar.',
+                    variacao: 'Natureza Jurídica'
+                },
+                {
+                    id: 85,
+                    texto: 'Qual é a autoridade competente para presidir o inquérito policial?',
+                    alternativas: [
+                        { texto: 'Juiz de Direito', correta: false },
+                        { texto: 'Delegado de Polícia', correta: true },
+                        { texto: 'Ministério Público', correta: false },
+                        { texto: 'Procurador-Geral', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Art. 4º CPP: Polícia federal e estadual (delegado) apuram infração penal e circunstâncias (presidem inquérito).',
+                    variacao: 'Inquérito Policial'
+                },
+                {
+                    id: 86,
+                    texto: 'A prisão preventiva exige qual requisito legal?',
+                    alternativas: [
+                        { texto: 'Apenas probabilidade de culpa', correta: false },
+                        { texto: 'Fundamentação em garantia da ordem pública ou interesse da investigação', correta: true },
+                        { texto: 'Simples decisão judicial', correta: false },
+                        { texto: 'Consentimento do acusado', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 312 CPP: Prisão preventiva decretada quando presentes fundados motivos de autoria e materialidade (garantia ordem pública/prova).',
+                    variacao: 'Prisão Preventiva'
+                },
+                {
+                    id: 87,
+                    texto: 'O flagrante delito permite qual tipo de prisão?',
+                    alternativas: [
+                        { texto: 'Apenas prisão preventiva', correta: false },
+                        { texto: 'Prisão em flagrância sem mandado', correta: true },
+                        { texto: 'Apenas prisão temporária', correta: false },
+                        { texto: 'Nenhum tipo de prisão', correta: false }
+                    ],
+                    dificuldade: 'fácil',
+                    fundamentacao: 'Arts. 298 a 310 CPP: Flagrante delito autoriza prisão em flagrância sem mandado judicial.',
+                    variacao: 'Flagrante Delito'
+                },
+                {
+                    id: 88,
+                    texto: 'A prisão temporária pode durar no máximo:',
+                    alternativas: [
+                        { texto: '5 dias', correta: false },
+                        { texto: '30 dias', correta: true },
+                        { texto: '15 dias', correta: false },
+                        { texto: 'Sem limite determinado', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Lei 7.960/1989: Prisão temporária dura no máximo 5 dias, prorrogável por igual período (máximo 30 dias em crime hediondo).',
+                    variacao: 'Prisão Temporária'
+                },
+                {
+                    id: 89,
+                    texto: 'A transação penal é permitida em qual tipo de crime?',
+                    alternativas: [
+                        { texto: 'Todos os crimes', correta: false },
+                        { texto: 'Infrações penais de menor potencial ofensivo', correta: true },
+                        { texto: 'Apenas crimes contra patrimônio', correta: false },
+                        { texto: 'Nenhum tipo de crime', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Lei 9.099/1995: Transação penal cabível em infração penal de menor potencial ofensivo com pena máxima até 2 anos.',
+                    variacao: 'Competência JEC'
+                },
+                {
+                    id: 90,
+                    texto: 'Qual é a consequência da composição civil do dano na esfera penal?',
+                    alternativas: [
+                        { texto: 'Extinção automática da ação penal', correta: false },
+                        { texto: 'Reparação do dano material apenas', correta: false },
+                        { texto: 'Benefício atenuante da pena', correta: true },
+                        { texto: 'Sem consequência processual', correta: false }
+                    ],
+                    dificuldade: 'médio',
+                    fundamentacao: 'Art. 65, III, b do CP: Reparação do dano é circunstância atenuante. Na Lei 9.099/95 permite transação.',
+                    variacao: 'Reparação Civil'
+                }
+            ]
+        };
+
+        // ========== INICIALIZAR SDK ==========
+        let currentConfig = {
+            app_title: 'Simulado PF CEBRASPE',
+            institution_name: 'Polícia Federal'
+        };
+
+        const defaultConfig = {
+            app_title: 'Simulado PF CEBRASPE',
+            institution_name: 'Polícia Federal'
+        };
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    currentConfig = config;
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['app_title', config.app_title || defaultConfig.app_title],
+                    ['institution_name', config.institution_name || defaultConfig.institution_name]
+                ])
+            });
+        }
+
+        // ========== VARIÁVEIS GLOBAIS ==========
+        let quizState = {
+            questions: [],
+            currentIndex: 0,
+            responses: {},
+            startTime: null,
+            discipline: null,
+            mode: null,
+            correct: 0,
+            incorrect: 0,
+            blank: 0
+        };
+
+        // ========== FUNÇÕES PRINCIPAIS ==========
+        function startQuiz(type) {
+            quizState.mode = type;
+            let selected = [];
+
+            if (type === 'all') {
+                selected = getAllQuestions();
+                quizState.discipline = 'Todas as Disciplinas';
+            } else if (type === 'mixed') {
+                selected = getRandomQuestions(50);
+                quizState.discipline = 'Simulado Misto';
+            }
+
+            quizState.questions = shuffleArray(selected);
+            quizState.currentIndex = 0;
+            quizState.responses = {};
+            quizState.startTime = new Date();
+            quizState.correct = 0;
+            quizState.incorrect = 0;
+            quizState.blank = 0;
+
+            document.getElementById('menuSection').style.display = 'none';
+            document.getElementById('disciplineSection').style.display = 'none';
+            document.getElementById('resultSection').classList.remove('active');
+            document.getElementById('quizSection').classList.add('active');
+
+            loadQuestion();
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        function startDisciplineQuiz(discipline) {
+            quizState.mode = 'discipline';
+            quizState.questions = shuffleArray([...questionsDatabase[discipline]]);
+            quizState.currentIndex = 0;
+            quizState.responses = {};
+            quizState.startTime = new Date();
+            quizState.discipline = discipline;
+            quizState.correct = 0;
+            quizState.incorrect = 0;
+            quizState.blank = 0;
+
+            document.getElementById('menuSection').style.display = 'none';
+            document.getElementById('disciplineSection').style.display = 'none';
+            document.getElementById('resultSection').classList.remove('active');
+            document.getElementById('quizSection').classList.add('active');
+
+            loadQuestion();
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        function getAllQuestions() {
+            let all = [];
+            for (let discipline in questionsDatabase) {
+                all = all.concat(questionsDatabase[discipline]);
+            }
+            return all;
+        }
+
+        function getRandomQuestions(count) {
+            let all = getAllQuestions();
+            return shuffleArray(all).slice(0, count);
+        }
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function loadQuestion() {
+            const question = quizState.questions[quizState.currentIndex];
+            const questionNumber = quizState.currentIndex + 1;
+            const totalQuestions = quizState.questions.length;
+
+            document.getElementById('questionCounter').textContent = `${questionNumber} / ${totalQuestions}`;
+
+            const progressPercent = (questionNumber / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+
+            document.getElementById('questionText').textContent = question.texto;
+
+            // Badges
+            const badges = document.getElementById('badges');
+            badges.innerHTML = '';
+
+            const difficultyBadge = document.createElement('span');
+            difficultyBadge.className = `badge badge-${question.dificuldade}`;
+            difficultyBadge.textContent = question.dificuldade.toUpperCase();
+            badges.appendChild(difficultyBadge);
+
+            const cebraspe = document.createElement('span');
+            cebraspe.className = 'badge badge-cebraspe';
+            cebraspe.textContent = '⭐ CEBRASPE';
+            badges.appendChild(cebraspe);
+
+            // Alternativas
+            const alternatives = document.getElementById('alternatives');
+            alternatives.innerHTML = '';
+
+            question.alternativas.forEach((alt, index) => {
+                const div = document.createElement('div');
+                div.className = 'alternative';
+
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = 'answer';
+                input.value = index;
+                input.id = `alt${index}`;
+
+                const label = document.createElement('label');
+                label.htmlFor = `alt${index}`;
+                label.style.margin = '0';
+                label.style.cursor = 'pointer';
+                label.textContent = alt.texto;
+
+                div.appendChild(input);
+                div.appendChild(label);
+
+                div.onclick = () => {
+                    input.checked = true;
+                    quizState.responses[questionNumber] = index;
+                    updateAlternativeSelection();
+                };
+
+                alternatives.appendChild(div);
+
+                if (quizState.responses[questionNumber] !== undefined && quizState.responses[questionNumber] === index) {
+                    input.checked = true;
+                    div.classList.add('selected');
+                }
+            });
+
+            // Fundamentação
+            const foundation = document.getElementById('foundation');
+            foundation.innerHTML = `<h4>📜 Fundamentação Legal</h4><p>${question.fundamentacao}</p>`;
+            foundation.classList.remove('show');
+
+            updateButtons();
+        }
+
+        function updateAlternativeSelection() {
+            const alternatives = document.querySelectorAll('.alternative');
+            alternatives.forEach(alt => alt.classList.remove('selected'));
+
+            const checked = document.querySelector('input[name="answer"]:checked');
+            if (checked) {
+                checked.closest('.alternative').classList.add('selected');
+            }
+        }
+
+        function toggleFoundation() {
+            const foundation = document.getElementById('foundation');
+            foundation.classList.toggle('show');
+        }
+
+        function nextQuestion() {
+            if (quizState.currentIndex < quizState.questions.length - 1) {
+                quizState.currentIndex++;
+                loadQuestion();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function previousQuestion() {
+            if (quizState.currentIndex > 0) {
+                quizState.currentIndex--;
+                loadQuestion();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = quizState.currentIndex === 0;
+            nextBtn.disabled = quizState.currentIndex === quizState.questions.length - 1;
+        }
+
+        function updateTimer() {
+            if (!quizState.startTime) return;
+
+            const now = new Date();
+            const elapsed = Math.floor((now - quizState.startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+
+            const timeDisplay = document.getElementById('timeDisplay');
+            if (timeDisplay) {
+                timeDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+        }
+
+        function endQuiz() {
+            if (confirm('Tem certeza que deseja finalizar o simulado?')) {
+                calculateResults();
+            }
+        }
+
+        function calculateResults() {
+            quizState.correct = 0;
+            quizState.incorrect = 0;
+            quizState.blank = 0;
+
+            quizState.questions.forEach((question, index) => {
+                const questionNumber = index + 1;
+                const responseIndex = quizState.responses[questionNumber];
+
+                if (responseIndex === undefined) {
+                    quizState.blank++;
+                } else if (question.alternativas[responseIndex].correta) {
+                    quizState.correct++;
+                } else {
+                    quizState.incorrect++;
+                }
+            });
+
+            // SISTEMA CEBRASPE: 1 errada anula 1 certa
+            let finalScore = Math.max(0, quizState.correct - quizState.incorrect);
+
+            document.getElementById('correctCount').textContent = quizState.correct;
+            document.getElementById('incorrectCount').textContent = quizState.incorrect;
+            document.getElementById('blankCount').textContent = quizState.blank;
+            document.getElementById('finalScore').textContent = finalScore;
+
+            document.getElementById('quizSection').classList.remove('active');
+            document.getElementById('resultSection').classList.add('active');
+
+            saveResult(finalScore);
+        }
+
+        async function saveResult(score) {
+            if (!window.dataSdk) return;
+
+            const result = await window.dataSdk.create({
+                session_id: 'session_' + Date.now(),
+                discipline: quizState.discipline,
+                total_questions: quizState.questions.length,
+                correct: quizState.correct,
+                wrong: quizState.incorrect,
+                blank: quizState.blank,
+                final_score: score,
+                date: new Date().toISOString(),
+                mode: quizState.mode
+            });
+
+            if (!result.isOk) {
+                console.error('Erro ao salvar resultado:', result.error);
+            }
+        }
+
+        function showDisciplineSelection() {
+            document.getElementById('menuSection').style.display = 'none';
+            document.getElementById('disciplineSection').style.display = 'block';
+
+            const grid = document.getElementById('disciplinesGrid');
+            grid.innerHTML = '';
+
+            for (let discipline in questionsDatabase) {
+                const btn = document.createElement('button');
+                btn.className = 'discipline-btn';
+                btn.textContent = `📚 ${discipline}\n(30 questões)`;
+                btn.onclick = () => startDisciplineQuiz(discipline);
+                grid.appendChild(btn);
+            }
+        }
+
+        function backToMenu() {
+            quizState = {
+                questions: [],
+                currentIndex: 0,
+                responses: {},
+                startTime: null,
+                discipline: null,
+                mode: null,
+                correct: 0,
+                incorrect: 0,
+                blank: 0
+            };
+
+            document.getElementById('menuSection').style.display = 'grid';
+            document.getElementById('disciplineSection').style.display = 'none';
+            document.getElementById('quizSection').classList.remove('active');
+            document.getElementById('resultSection').classList.remove('active');
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cdbf67985ba4ae8',t:'MTc3MTA2NTc4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
